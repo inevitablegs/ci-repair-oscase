@@ -12,6 +12,15 @@ def load_rates():
     return {code: float(rate) for code, rate in _rows("rates.csv")}
 
 
+def currency_names():
+    return dict(_rows("Currencies.csv"))
+
+
 def convert(amount, frm, to):
     rates = load_rates()
     return round(amount / rates[frm] * rates[to], 2)
+
+
+def describe(amount, frm, to):
+    names = currency_names()
+    return f"{amount} {names[frm]} = {convert(amount, frm, to)} {names[to]}"
