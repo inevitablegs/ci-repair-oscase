@@ -13,7 +13,7 @@ def load_rates():
 
 
 def currency_names():
-    return dict(_rows("Currencies.csv"))
+    return dict(_rows("currencies.csv"))
 
 
 def convert(amount, frm, to):
